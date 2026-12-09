@@ -17,16 +17,18 @@ Each application starts as an empty Python package. Project data must be synthet
 
 ## Local setup
 
-From the repository root, use Python 3.13 and a virtual environment.
+Use Python 3.13 and Docker Compose v2. From the repository root, copy `.env.example` to `.env` and replace the password placeholder with a private local password before starting PostgreSQL.
 
 ```sh
 python3.13 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python manage.py check
+docker compose up -d --wait postgres
+python manage.py check --database default
+python manage.py showmigrations
 ```
 
-The scaffold uses local development settings and SQLite.
+Django runs on the host and connects to PostgreSQL 16 on the loopback port specified in `.env`. Run `docker compose stop` to stop the database. The named volume preserves its data.
 
 ## Branches
 
