@@ -1,4 +1,4 @@
-# ISO Readiness
+# ControlLedger
 
 Django 5.2 scaffold for a BSc final-year project on ISO/IEC 27001:2022 and ISO/IEC 42001:2023 readiness. The planned platform checks uploaded documents against controls, verifies quoted evidence against the source, and records a consultant’s decision.
 
